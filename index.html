@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Untuk Mbak Puput 💗</title>
+
+<style>
+* {margin:0;padding:0;box-sizing:border-box;}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    transition:0.5s;
+    background: linear-gradient(135deg,#ffd6e0,#fff);
+}
+
+/* card */
+.container {
+    background: rgba(255,255,255,0.6);
+    backdrop-filter: blur(15px);
+    border-radius:25px;
+    padding:25px;
+    width:340px;
+    text-align:center;
+    box-shadow:0 8px 30px rgba(0,0,0,0.1);
+}
+
+/* pembuka */
+.hero {
+    animation: float 2s ease-in-out infinite;
+}
+
+.hero h1 {
+    color:#ff4d6d;
+    margin-bottom:10px;
+}
+
+.hero p {
+    color:#666;
+}
+
+@keyframes float {
+    0% {transform: translateY(0);}
+    50% {transform: translateY(-10px);}
+    100% {transform: translateY(0);}
+}
+
+/* teks */
+#teks {
+    font-size:16px;
+    min-height:90px;
+}
+
+/* akhir */
+.judulAkhir {
+    font-size:18px;
+    color:#ff4d6d;
+    margin-bottom:10px;
+    letter-spacing:1px;
+    animation: fadeIn 1s ease;
+}
+
+#fotoAkhir {
+    width:100%;
+    border-radius:15px;
+    margin-bottom:10px;
+}
+
+@keyframes fadeIn {
+    from {opacity:0; transform: translateY(10px);}
+    to {opacity:1; transform: translateY(0);}
+}
+
+/* tombol */
+button {
+    margin-top:10px;
+    padding:10px 18px;
+    border:none;
+    border-radius:20px;
+    background:#ff4d6d;
+    color:white;
+    cursor:pointer;
+}
+
+/* notif */
+.notif {
+    position:fixed;
+    bottom:30px;
+    left:50%;
+    transform:translateX(-50%);
+    background:white;
+    padding:10px 20px;
+    border-radius:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+.hidden {display:none;}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- pembuka -->
+<div id="hero" class="hero">
+    <h1>hai mbak puput 💗</h1>
+    <p>dea ada sesuatu… klik ya 👉</p>
+</div>
+
+<p id="teks"></p>
+
+<!-- akhir -->
+<div id="akhirBox" class="hidden">
+    <h2 class="judulAkhir">DEA SAYANG MBAK PUPUT 💗</h2>
+    <img id="fotoAkhir" src="foto4.jpeg">
+
+    <div>
+        <button onclick="maafin()">maafin dea 💛</button>
+        <button onclick="gakMaafin()">masih kesel 😭</button>
+    </div>
+</div>
+
+<button id="btn" onclick="lanjut()">lanjut 👉</button>
+
+<div id="notif" class="notif hidden"></div>
+
+</div>
+
+<script>
+let step = 0;
+
+/* teks */
+let teksList = [
+"mbak puput… 😭",
+"jangan marah dulu ya… bentar aja serius",
+"dea mau ngomong dikit… jangan di skip ya wkwk",
+"soal kemarin itu loh… yang dea tetep pergi 😭",
+"iya iya dea tau… itu salah 😭",
+"udah dibilangin jangan… tapi dea tetep aja berangkat",
+"ini bukan bandel ya… ini… ya bandel dikit 😭",
+"kemarin tuh mau chat… tapi takut duluan 😭",
+"takut dimarahin + malu = jadi diem wkwk",
+"tapi sumpah dea gak ada niat bikin mbak kesel",
+"cuma waktu itu ya udah jalan aja… otak lagi kosong 😭",
+"sekarang malah kepikiran terus tiap hari 😭",
+"terus sekarang semua sosmed dea diblokir 😭",
+"wa, ig, tiktok… semuanya ilang 😭",
+"dea sampe mikir… ini dea salah banget ya 😔",
+"makanya dea akhirnya bikin ini biar bisa ngomong",
+"kalau nggak gini, dea bener-bener gak bisa nyampein apa-apa 😭",
+"kalau sekarang mbak masih marah… dea ngerti kok",
+"dea juga pasti bakal kesel kalau jadi mbak 😭",
+"tapi dea beneran minta maaf ya…",
+"bukan cuma ngomong doang… tapi emang nyesel 😔",
+"dea gak enak banget kalau mbak jadi jauh gini",
+"biasanya ada mbak… sekarang jadi sepi 😭",
+"kalau mbak udah agak baikan nanti…",
+"boleh gak blokirnya dibuka pelan-pelan 😭",
+"biar dea bisa chat lagi kayak biasa",
+"tenang… dea gak bakal spam kok 😭",
+"jangan lama lama marahnya ya…",
+"dea kangen mbak 😭💗",
+"kalau belum bisa maafin sekarang gapapa… dea nunggu",
+"yang penting jangan ilang dari dea ya 😔"
+];
+
+/* warna */
+let warnaTeks = [
+"#ff4d6d","#e63946","#ff006e","#d62828","#f72585",
+"#ff5d8f","#ff477e","#ff0a54","#ff7096","#ff85a1",
+"#ff99ac","#ffc2d1","#ffb3c6","#fb6f92","#ff4d6d",
+"#ff5d8f","#ff7096","#ff85a1","#ff99ac","#ff4d6d",
+"#ff5d8f","#fb6f92","#ff7096","#ff85a1","#ff99ac",
+"#ff4d6d","#ff5d8f","#fb6f92","#ff7096","#ff85a1",
+"#ff99ac"
+];
+
+/* bg */
+let bgList = warnaTeks.map(c => `linear-gradient(135deg,${c},#fff)`);
+
+function lanjut(){
+    let teks = document.getElementById("teks");
+    let hero = document.getElementById("hero");
+
+    if(step == 0){
+        hero.style.display="none";
+    }
+
+    if(step < teksList.length){
+        teks.innerHTML = teksList[step];
+        teks.style.color = warnaTeks[step];
+        document.body.style.background = bgList[step];
+        step++;
+    } else {
+        document.getElementById("btn").style.display="none";
+        document.getElementById("akhirBox").classList.remove("hidden");
+    }
+}
+
+/* notif */
+function showNotif(pesan){
+    let notif = document.getElementById("notif");
+    notif.innerHTML = pesan;
+    notif.classList.remove("hidden");
+    setTimeout(()=>notif.classList.add("hidden"),3000);
+}
+
+/* WA CONNECT */
+function maafin(){
+    showNotif("😭💛 makasih ya mbak…");
+
+    setTimeout(()=>{
+        window.open("https://wa.me/6282228177381?text=Mbak%20Puput%20udah%20maafin%20Dea%20😭💛","_blank");
+    },1000);
+}
+
+function gakMaafin(){
+    showNotif("😭 yaudah dea nunggu...");
+
+    setTimeout(()=>{
+        window.open("https://wa.me/6282228177381?text=Mbak%20Puput%20masih%20kesel%20😭","_blank");
+    },1000);
+}
+</script>
+
+</body>
+</html>
